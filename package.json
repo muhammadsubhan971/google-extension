@@ -1,0 +1,22 @@
+{
+  "name": "ai-prompt-guardian",
+  "version": "1.0.0",
+  "description": "A Chrome extension that prevents accidental PII exposure in AI prompts",
+  "main": "background.js",
+  "scripts": {
+    "test": "node test-backend.js",
+    "test-backend": "node test-backend.js",
+    "build": "echo \"Build script not yet implemented\""
+  },
+  "keywords": [
+    "chrome-extension",
+    "pii",
+    "ai-security",
+    "data-protection"
+  ],
+  "author": "AI Prompt Guardian Team",
+  "license": "MIT",
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  }
+}

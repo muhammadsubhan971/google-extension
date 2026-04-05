@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --success-gradient: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+      --warning-gradient: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+      --card-bg: #ffffff;
+      --bg-gradient-start: #f5f7fa;
+      --bg-gradient-end: #c3cfe2;
+      --text-primary: #333333;
+      --text-secondary: #555555;
+      --text-tertiary: #777777;
+      --border-color: #e0e0e0;
+      --hover-bg: #f8f9fa;
+      --shadow-light: 0 4px 15px rgba(0,0,0,0.1);
+      --shadow-medium: 0 6px 20px rgba(0,0,0,0.15);
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      width: 380px;
+      min-height: 500px;
+      padding: 25px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+      margin: 0;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid rgba(102, 126, 234, 0.3);
+      gap: 15px;
+    }
+    
+    .logo-container {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .logo {
+      width: 100%;
+      height: 100%;
+      background: var(--primary-gradient);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+    
+    .logo-glow {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: var(--primary-gradient);
+      border-radius: 12px;
+      filter: blur(8px);
+      opacity: 0.7;
+      z-index: 1;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.05); opacity: 0.9; }
+      100% { transform: scale(1); opacity: 0.7; }
+    }
+    
+    h1 {
+      font-size: 22px;
+      margin: 0;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin-top: 3px;
+    }
+    
+    .section {
+      background: var(--card-bg);
+      border-radius: var(--radius-medium);
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: var(--shadow-light);
+      transition: var(--transition);
+      border: 1px solid var(--border-color);
+    }
+    
+    .section:hover {
+      box-shadow: var(--shadow-medium);
+      transform: translateY(-2px);
+    }
+    
+    .section-title {
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text-secondary);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .section-icon {
+      font-size: 20px;
+    }
+    
+    .setting {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: var(--hover-bg);
+      border-radius: var(--radius-small);
+      transition: var(--transition);
+    }
+    
+    .setting:hover {
+      background: #edf2ff;
+      transform: translateX(3px);
+    }
+    
+    .setting:last-child {
+      margin-bottom: 0;
+    }
+    
+    .setting-info {
+      flex: 1;
+    }
+    
+    .setting-label {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    
+    .setting-desc {
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+    
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 56px;
+      height: 28px;
+    }
+    
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 28px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    input:checked + .slider {
+      background: var(--primary-gradient);
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(28px);
+    }
+    
+    .platform-list {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .platform-item {
+      padding: 15px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: var(--transition);
+    }
+    
+    .platform-item:hover {
+      background: var(--hover-bg);
+      border-radius: var(--radius-small);
+    }
+    
+    .platform-item:last-child {
+      border-bottom: none;
+    }
+    
+    .platform-icon {
+      font-size: 18px;
+    }
+    
+    .platform-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    
+    .status {
+      padding: 18px;
+      border-radius: var(--radius-small);
+      margin-top: 15px;
+      text-align: center;
+      display: none;
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: var(--shadow-light);
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .status.success {
+      background: var(--success-gradient);
+      color: white;
+    }
+    
+    .status.error {
+      background: var(--warning-gradient);
+      color: white;
+    }
+    
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-tertiary);
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .version {
+      font-size: 11px;
+      margin-top: 5px;
+      display: block;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 400px) {
+      body {
+        width: 350px;
+        padding: 20px;
+      }
+      
+      .header {
+        margin-bottom: 20px;
+      }
+      
+      .section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-container">
+      <div class="logo">APG</div>
+      <div class="logo-glow"></div>
+    </div>
+    <div>
+      <h1>AI Prompt Guardian</h1>
+      <div class="subtitle">Protect your sensitive data</div>
+    </div>
+  </div>
+  
+  <div class="section">
+    <div class="section-title">
+      <span class="section-icon">🛡️</span>
+      Protection Settings
+    </div>
+    <div class="setting">
+      <div class="setting-info">
+        <div class="setting-label">PII Detection</div>
+        <div class="setting-desc">Scan prompts for personal information</div>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="detection-toggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="setting">
+      <div class="setting-info">
+        <div class="setting-label">Prompt Blocking</div>
+        <div class="setting-desc">Prevent submission of sensitive prompts</div>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="blocking-toggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+  
+  <div class="section">
+    <div class="section-title">
+      <span class="section-icon">🌐</span>
+      Detected Platforms
+    </div>
+    <ul id="platform-list" class="platform-list">
+      <li class="platform-item">
+        <span class="platform-icon">⚠️</span>
+        <span class="platform-name">No platforms detected yet</span>
+      </li>
+    </ul>
+  </div>
+  
+  <div class="section">
+    <div class="section-title">
+      <span class="section-icon">📁</span>
+      Document Wizard
+    </div>
+    <div class="setting">
+      <div class="setting-info">
+        <div class="setting-label">Safe Document Processing</div>
+        <div class="setting-desc">Upload and analyze documents safely with PII protection</div>
+      </div>
+      <button id="document-wizard-btn" class="btn-primary" style="padding: 8px 16px; border-radius: 6px; border: none; background: var(--primary-gradient); color: white; font-weight: 600; cursor: pointer;">Open Wizard</button>
+    </div>
+  </div>
+  
+  <div class="section">
+    <div class="section-title">
+      <span class="section-icon">📊</span>
+      Owner Dashboard
+    </div>
+    <div class="setting">
+      <div class="setting-info">
+        <div class="setting-label">Security Analytics</div>
+        <div class="setting-desc">View reports and manage security policies</div>
+      </div>
+      <button id="dashboard-btn" class="btn-primary" style="padding: 8px 16px; border-radius: 6px; border: none; background: var(--primary-gradient); color: white; font-weight: 600; cursor: pointer;">Open Dashboard</button>
+    </div>
+  </div>
+  
+  <div id="status-message" class="status"></div>
+  
+  <div class="footer">
+    Protecting your sensitive information in AI prompts
+    <span class="version">Version 1.0.0</span>
+  </div>
+  
+  <script src="popup.js"></script>
+  <script src="popup-extra.js"></script>
+</body>
+</html>

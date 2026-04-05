@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "AI Prompt Guardian",
+  "version": "1.0.0",
+  "description": "Protects against accidental PII exposure in AI prompts",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://chat.openai.com/*",
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://www.perplexity.ai/*",
+    "https://txykyehcezcpkvhyhyql.supabase.co/*",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://www.perplexity.ai/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Prompt Guardian"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "document-wizard.html",
+        "document-wizard.js",
+        "popup-extra.js",
+        "dashboard.html",
+        "dashboard.js",
+        "libs/pdf.min.js",
+        "libs/pdf.worker.min.js",
+        "libs/mammoth.browser.min.js",
+        "libs/xlsx.full.min.js",
+        "libs/supabase.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
