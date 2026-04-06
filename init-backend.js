@@ -36,7 +36,7 @@ if (!fs.existsSync(envFile)) {
     
     const defaultEnvContent = `# Supabase Configuration
 SUPABASE_URL=https://txykyehcezcpkvhyhyql.supabase.co
-SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR4eWt5ZWhjZXpjcGt2aHloeXFsIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2NTg5MjkxMiwiZXhwIjoyMDgxNDY4OTEyfQ.mFdOnjUg-ZezwWmSta44BKFeA3Bo_btrrQp9v6u5-aI
+SUPABASE_KEY=***************************************************
 
 # Server Configuration
 PORT=3000
